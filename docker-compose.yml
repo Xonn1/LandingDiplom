@@ -1,0 +1,16 @@
+﻿services:
+  db:
+    image: postgres:16
+    container_name: pvs_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pvs
+      POSTGRES_USER: pvs_user
+      POSTGRES_PASSWORD: pvs_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - pvs_pgdata:/var/lib/postgresql/data
+
+volumes:
+  pvs_pgdata:
